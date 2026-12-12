@@ -1159,6 +1159,8 @@ class ttNsave:
         if self.overwrite_existing or not os.path.isfile(file_path):
             with open(file_path, 'w') as f:
                 f.write(text)
+                f.flush()
+                f.close() # Can be called more than once
         else:
             ttNl(f"File {file_path} already exists... Skipping").error().p()
 
